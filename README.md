@@ -32,6 +32,10 @@ The school platform's code is private. These are the decisions I'm happy to walk
 The school platform's money logic extracted into a standalone library: an **append-only ledger** enforced by a database trigger, a deadlock-free lock order for concurrent attendance marking, and a payment webhook that re-verifies every payment with the provider. **104 integration tests** against real PostgreSQL, including deterministic concurrency interleavings and randomized ledger invariants that caught a real double-refund bug.
 `TypeScript` `PostgreSQL` `node-postgres` `Vitest` `GitHub Actions`
 
+### [pg-interleave](https://github.com/alt-f6/pg-interleave) — deterministic PostgreSQL concurrency and failure testing
+A **Rust PostgreSQL wire-protocol proxy** with a published **TypeScript SDK**. It can pause SQL statements at exact boundaries, inject deadlocks (`40P01`), or drop a connection **after a real commit** to test ambiguous outcomes and unsafe retries. Includes seeded schedule fuzzing, trace record/replay and `assertFired()` checks so a test can't silently pass without injecting the intended fault. CI covers PostgreSQL 14–16.
+`Rust` `TypeScript` `PostgreSQL` `Concurrency Testing` `npm`
+
 ### [cleanroom](https://github.com/alt-f6/cleanroom) — an AI trading agent that survives prompt injection
 Most defenses try to *detect* malicious text. cleanroom makes a successful injection useless instead: the only LLM in the pipeline has **no tools**, and the decision to trade or veto is **deterministic code** checking validated fields against market data. In the project's own benchmark, **0 of 15** hardened injection attacks produced an order, with 53 passing tests. Built for the Alpaca × lablab.ai AI Trading Agents hackathon.
 `Python` `FastAPI` `Gemini` `Next.js`
