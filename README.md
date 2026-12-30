@@ -36,6 +36,11 @@ The school platform's money logic extracted into a standalone library: an **appe
 A **Rust PostgreSQL wire-protocol proxy** with a published **TypeScript SDK**. It can pause SQL statements at exact boundaries, inject deadlocks (`40P01`), or drop a connection **after a real commit** to test ambiguous outcomes and unsafe retries. Includes seeded schedule fuzzing, trace record/replay and `assertFired()` checks so a test can't silently pass without injecting the intended fault. CI covers PostgreSQL 14–16.
 `Rust` `TypeScript` `PostgreSQL` `Concurrency Testing` `npm`
 
+### [Euclidn't](https://github.com/alt-f6/euclidnt) | A black hole in your terminal
+A first-person puzzle game I started for fun. Five worlds connected by seamless portals, puzzles you solve with your past selves, and a black hole that bends light. Every frame is ray marched on the CPU and printed as colored text. One dependency (`libc`), 60 FPS in a 200×55 terminal on my laptop, and **41 tests**, including bots that solve both puzzle rooms using only the in-game hints.
+
+`Rust` `Computer Graphics` `Ray Marching` `Multithreading`
+
 ### [cleanroom](https://github.com/alt-f6/cleanroom) — an AI trading agent that survives prompt injection
 Most defenses try to *detect* malicious text. cleanroom makes a successful injection useless instead: the only LLM in the pipeline has **no tools**, and the decision to trade or veto is **deterministic code** checking validated fields against market data. In the project's own benchmark, **0 of 15** hardened injection attacks produced an order, with 53 passing tests. Built for the Alpaca × lablab.ai AI Trading Agents hackathon.
 `Python` `FastAPI` `Gemini` `Next.js`
@@ -48,9 +53,10 @@ Three-step mobile booking flow in Azerbaijani and Russian: the client lands in a
 
 ## Stack
 
-**Backend:** TypeScript, Python, Node.js, Next.js (App Router, Server Actions), FastAPI, AsyncIO, REST, webhooks
-**Data:** PostgreSQL (isolation levels, row locks, indexing), Prisma, S3-compatible storage (Cloudflare R2)
-**Infra:** Docker, Ubuntu VPS, Caddy, systemd, Git
-**Testing:** Vitest, pytest
+**Languages:** TypeScript, Python, Rust
+**Backend:** Node.js, Next.js, FastAPI, AsyncIO, REST, webhooks
+**Data:** PostgreSQL (isolation levels, row locks, indexing), Prisma, S3-compatible storage
+**Infra:** Docker, Ubuntu VPS, Caddy, systemd, Git, GitHub Actions
+**Testing:** Vitest, pytest, Cargo
 
 English C1 · Russian native · Azerbaijani conversational · Telegram [@flames_8](https://t.me/flames_8) · Off the clock: competitive ice hockey
